@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BatteryCare</string>
+    <string name="battery_level_placeholder">Mức pin: %</string>
+    <string name="voltage_placeholder">Điện áp: mV</string>
+    <string name="temperature_placeholder">Nhiệt độ: °C</string>
+    <string name="current_placeholder">Dòng điện: mA</string>
+    <string name="status_placeholder">Trạng thái: </string>
+    <string name="health_placeholder">Tình trạng: </string>
+    <string name="technology_placeholder">Công nghệ: </string>
+    <string name="diagnosis_placeholder">Chẩn đoán: Pin còn tốt</string>
+    <string name="full_charge_notification">Pin đã đầy</string>
+    <string name="overheat_notification">Nhiệt độ pin cao</string>
+    <string name="abnormal_voltage_notification">Điện áp pin bất thường</string>
+    <string name="charging_anomaly_notification">Sạc bất thường</string>
+    <string name="weak_battery_diagnosis">Pin yếu, nên thay</string>
+    <string name="high_temp_diagnosis">Nhiệt độ pin cao, hãy rút sạc</string>
+    <string name="normal_charging_diagnosis">Đang sạc bình thường</string>
+    <string name="good_battery_diagnosis">Pin còn tốt</string>
+</resources>
