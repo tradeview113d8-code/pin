@@ -1,0 +1,1144 @@
+Đúng. Và nếu đưa ra hội đồng phản biện, mình nghĩ spec phải cố tình viết theo hướng không bảo vệ ý tưởng, mà phải cho phép hội đồng bác bỏ từng giả định.
+
+Đặc biệt cần sửa một nhận định trước đó: “chỉ TTS cần Internet” không phải giả định đúng. Với bản V1, Internet nhiều khả năng cần cho translation và/hoặc TTS. ASR có thể offline.
+
+Dưới đây là spec mình đề xuất.
+
+SPEC — REALTIME BILINGUAL TRANSLATOR ANDROID
+
+Version 0.1 — Research / Review Specification
+
+Mục tiêu: xây dựng ứng dụng Android phiên dịch hội thoại Việt ↔ Anh, nghe liên tục, tự nhận biết hướng ngôn ngữ, dịch và phát âm theo từng semantic chunk mà không yêu cầu người dùng liên tục bấm microphone.
+
+
+---
+
+1. MỤC TIÊU SẢN PHẨM
+
+Ứng dụng phải hỗ trợ hội thoại:
+
+Person A                         Person B
+🇻🇳 Vietnamese       ↔           🇬🇧 English
+       │                               │
+       └────────── APP ────────────────┘
+
+Người dùng chọn:
+
+Language A = Vietnamese
+Language B = English
+
+Sau khi nhấn START:
+
+> Microphone được mở liên tục.
+
+
+
+Ứng dụng tự phát hiện:
+
+Vietnamese → English
+English    → Vietnamese
+
+Không yêu cầu:
+
+🎤 tap
+nói
+🎤 tap
+nói
+
+
+---
+
+2. MỤC TIÊU LATENCY
+
+Không định nghĩa "realtime" là zero latency.
+
+Định nghĩa:
+
+> Perceived Translation Latency = thời gian từ khi người nói tạo ra đủ thông tin để tạo một semantic chunk ổn định đến khi âm thanh dịch bắt đầu phát.
+
+
+
+Mục tiêu nghiên cứu:
+
+Metric	Target
+
+ASR first partial	<300 ms
+ASR continuous update	<300 ms
+Translation first output	<500–800 ms sau commit
+TTS first audio	<300–500 ms sau translation commit
+Perceived end-to-end	<1–1.5 s
+Cold start	<2 s mục tiêu
+False commit	<5%
+Missed commit	<10%
+
+
+Các con số trên là mục tiêu kỹ thuật, không phải tuyên bố khả năng đã đạt.
+
+
+---
+
+3. NGUYÊN TẮC KIẾN TRÚC
+
+Không xây một model làm tất cả.
+
+ANDROID
+                       │
+                       ▼
+                Audio Capture
+                       │
+                       ▼
+                     VAD
+                       │
+                       ▼
+              ┌────────────────┐
+              │ Local Streaming│
+              │ ASR            │
+              └───────┬────────┘
+                      │
+                partial text
+                      │
+                      ▼
+              Language Detector
+                      │
+                      ▼
+              Commit Controller
+                      │
+             semantic chunks
+                      │
+                      ▼
+             Translation Engine
+                      │
+                      ▼
+             Streaming TTS
+                      │
+                      ▼
+                     🔊
+
+
+---
+
+4. LOCAL ASR
+
+4.1 Yêu cầu
+
+ASR phải:
+
+chạy streaming;
+
+hỗ trợ Vietnamese;
+
+hỗ trợ English;
+
+hỗ trợ code-switching nếu có;
+
+tạo partial transcript;
+
+không cần Internet;
+
+chạy liên tục trên Android;
+
+có confidence;
+
+có timestamp;
+
+có khả năng sửa hypothesis.
+
+
+Không bắt buộc
+
+Model không cần phải cực nhỏ.
+
+Ưu tiên:
+
+Latency
+↓
+Accuracy
+↓
+RAM
+↓
+Model size
+
+thay vì:
+
+> "phải dưới 20 MB".
+
+
+
+
+---
+
+5. MODEL PACK
+
+ASR được coi như language asset.
+
+APK không nhất thiết chứa model.
+
+App
+ │
+ └── Model Manager
+       │
+       ├── Vietnamese ASR
+       ├── English ASR
+       └── Language metadata
+
+Lần đầu:
+
+INSTALL
+   ↓
+FIRST RUN
+   ↓
+Download model pack
+   ↓
+Verify SHA256
+   ↓
+Install
+   ↓
+READY
+
+Các lần sau:
+
+OPEN APP
+   ↓
+LOAD LOCAL MODEL
+   ↓
+READY
+
+Không download lại.
+
+
+---
+
+6. VAD — VOICE ACTIVITY DETECTION
+
+VAD chạy local.
+
+Nhiệm vụ:
+
+speech
+   ↓
+ACTIVE
+
+silence
+   ↓
+INACTIVE
+
+Không dùng silence như điều kiện duy nhất để dịch.
+
+Vì nếu chờ:
+
+> người nói nói xong → silence → dịch
+
+
+
+thì app trở thành translator kiểu truyền thống.
+
+VAD chỉ là một tín hiệu.
+
+
+---
+
+7. LANGUAGE IDENTIFICATION
+
+Input:
+
+partial transcript
+
+Output:
+
+{
+  "language": "vi",
+  "confidence": 0.97
+}
+
+Nếu:
+
+vi → en
+
+thì:
+
+source = Vietnamese
+target = English
+
+Nếu:
+
+en → vi
+
+thì đảo chiều.
+
+Không cho phép model tự ý đổi cặp ngôn ngữ đã chọn.
+
+
+---
+
+8. CORE COMPONENT — COMMIT CONTROLLER
+
+Đây là trung tâm nghiên cứu của dự án.
+
+Nó quyết định:
+
+> Khi nào phần transcript hiện tại đủ ổn định để đưa sang Translation/TTS?
+
+
+
+Không mặc định dùng LLM.
+
+
+---
+
+8.1 Input
+
+ASR hypothesis
+ASR confidence
+ASR stability
+language
+VAD state
+silence duration
+punctuation/boundary
+linguistic markers
+previous committed text
+translation state
+time elapsed
+
+
+---
+
+9. COMMIT STATES
+
+Mỗi đoạn text có trạng thái:
+
+SPECULATIVE
+     ↓
+STABLE
+     ↓
+COMMITTABLE
+     ↓
+COMMITTED
+     ↓
+SPOKEN
+     ↓
+FINAL
+
+
+---
+
+10. COMMIT RULES
+
+Rule A — Complete sentence
+
+"I went to the market."
+
+Có sentence boundary.
+
+→ COMMIT
+
+
+---
+
+Rule B — Stable + 1 second
+
+Ví dụ:
+
+"I think we should go"
+
+ASR giữ nguyên trong ≥1s.
+
+Không có dấu hiệu tiếp tục mạnh.
+
+→ COMMIT
+
+
+---
+
+Rule C — Silence
+
+speech
+ ↓
+stable transcript
+ ↓
+silence > threshold
+
+→ COMMIT
+
+
+---
+
+Rule D — Unstable
+
+I think we should go
+I think we should go to
+I think we should go to Hanoi
+
+Không commit phần cuối quá sớm.
+
+
+---
+
+Rule E — Continuation marker
+
+Ví dụ:
+
+because
+if
+when
+although
+that
+but
+and
+
+Nếu xuất hiện ở cuối hypothesis:
+
+→ tăng khả năng WAIT.
+
+
+---
+
+11. COMMIT SCORE
+
+Có thể bắt đầu bằng rule-based scoring.
+
+Ví dụ:
+
+CommitScore =
+    ASR_Stability
+  + ASR_Confidence
+  + Boundary
+  + Silence
+  - ContinuationProbability
+  - RevisionRisk
+
+Nếu:
+
+Score >= threshold
+
+→ COMMIT.
+
+Không được coi trọng số này là công thức cuối cùng.
+
+Nó phải được benchmark bằng dữ liệu thực tế.
+
+
+---
+
+12. TEST SUITE — BẮT BUỘC
+
+Hệ thống phải có corpus kiểm thử riêng cho commit.
+
+Test 01
+
+"I went to the market."
+
+Expected:
+
+COMMIT
+
+Test 02
+
+"I went to the market because..."
+
+Expected:
+
+WAIT
+
+Test 03
+
+"I think we should go"
+
+stable + 1 sec
+
+Expected:
+
+COMMIT
+
+Test 04
+
+"I think we should..."
+
+Expected:
+
+WAIT
+
+Test 05
+
+"I want to buy a..."
+
+2 sec silence
+
+Expected:
+
+WAIT / policy dependent
+
+Không được tự động giả định car.
+
+Test 06
+
+"Yes."
+"No."
+"Okay."
+
+Expected:
+
+FAST COMMIT
+
+
+---
+
+13. PREDICTION — KHÔNG ĐƯỢC ĐỒNG NHẤT VỚI COMPLETION
+
+Hệ thống có thể sử dụng prediction để chuẩn bị translation hypothesis.
+
+Nhưng:
+
+Prediction ≠ Permission to speak
+
+Ví dụ:
+
+"I want to buy a..."
+
+Model có thể dự đoán:
+
+car
+house
+ticket
+...
+
+nhưng không được phát âm "xe" khi người nói chưa nói từ tiếp theo, trừ khi sau này nghiên cứu xác nhận một cơ chế speculative translation an toàn.
+
+Đây là ranh giới quan trọng.
+
+
+---
+
+14. TRANSLATION ENGINE
+
+V1 không yêu cầu LLM.
+
+Cho phép ba backend:
+
+Backend A
+Dedicated NMT
+
+Backend B
+Translation LLM
+
+Backend C
+Hybrid
+
+API abstraction:
+
+translate(
+    source_language,
+    target_language,
+    committed_context,
+    current_chunk
+)
+
+Translation engine phải hỗ trợ:
+
+context;
+
+incremental translation;
+
+low latency;
+
+streaming output nếu có;
+
+terminology consistency.
+
+
+
+---
+
+15. TTS
+
+TTS nhận committed translation, không nhận ASR partial.
+
+ASR partial
+     ↓
+Commit
+     ↓
+Translation
+     ↓
+TTS
+
+Không:
+
+ASR partial
+ ↓
+TTS
+
+Nếu không, âm thanh sẽ liên tục bị sửa.
+
+
+---
+
+16. TTS STREAMING
+
+Mục tiêu:
+
+Translation token/chunk
+        ↓
+TTS starts
+        ↓
+audio chunk 1
+        ↓
+audio chunk 2
+        ↓
+audio chunk 3
+
+Không chờ toàn bộ đoạn translation hoàn thành nếu backend hỗ trợ streaming.
+
+
+---
+
+17. PIPELINE SONG SONG
+
+Đây là điều tạo ra cảm giác realtime.
+
+TIME ───────────────────────────────►
+
+ASR
+███████████████████████████████████
+
+Translation
+      ██████████████████████████████
+
+TTS
+            ███████████████████████
+
+Trong khi TTS phát chunk 1:
+
+ASR
+
+đã tiếp tục nghe chunk 2.
+
+
+---
+
+18. INTERRUPTION
+
+Nếu người nói bắt đầu nói trong lúc TTS đang phát:
+
+TTS playing
+      │
+      ▼
+new speech detected
+      │
+      ▼
+duck / pause / cancel TTS
+      │
+      ▼
+ASR priority
+
+Đây là yêu cầu bắt buộc đối với hội thoại tự nhiên.
+
+
+---
+
+19. NETWORK ARCHITECTURE
+
+V1 — Hybrid
+
+PHONE
+│
+├── VAD             OFFLINE
+├── ASR             OFFLINE
+├── Commit Engine   OFFLINE
+│
+└──────── Internet
+             │
+             ├── Translation
+             │
+             └── TTS
+
+Đây là kiến trúc được khuyến nghị để prototype.
+
+
+---
+
+20. FULL OFFLINE
+
+Chỉ là mục tiêu nghiên cứu V2/V3:
+
+PHONE
+│
+├── VAD
+├── ASR
+├── LID
+├── Commit
+├── Translation
+└── TTS
+
+Không được tuyên bố:
+
+> "offline realtime translation đã khả thi"
+
+
+
+trước khi benchmark thực tế.
+
+
+---
+
+21. COLD START
+
+Ứng dụng phải tách:
+
+COLD START
+
+và:
+
+WARM STREAM
+
+Model ASR được preload khi có thể.
+
+Mục tiêu:
+
+OPEN APP
+ ↓
+Model READY
+ ↓
+START
+ ↓
+MIC ACTIVE
+
+Không để người dùng chờ model initialization sau khi nhấn START nếu có thể tránh.
+
+
+---
+
+22. MODEL MANAGER
+
+Quản lý:
+
+model ID
+version
+size
+SHA256
+language
+runtime
+minimum Android version
+RAM requirement
+quantization
+download URL
+
+Có:
+
+download
+pause
+resume
+verify
+install
+rollback
+delete
+update
+
+
+---
+
+23. ANDROID IMPLEMENTATION
+
+Khuyến nghị:
+
+UI:
+Kotlin + Jetpack Compose
+
+Audio:
+Android AudioRecord
+
+Streaming:
+WebSocket
+
+Local inference:
+ONNX Runtime / llama.cpp / MediaPipe
+
+Model runtime phải được quyết định sau benchmark, không khóa kiến trúc trước.
+
+
+---
+
+24. BACKEND
+
+Backend tối thiểu:
+
+API Gateway
+      │
+      ├── Session Manager
+      │
+      ├── Translation Service
+      │
+      └── TTS Service
+
+Session phải persistent.
+
+Không:
+
+request → create model → translate → destroy
+
+Mà:
+
+START SESSION
+      │
+      ▼
+Persistent session
+      │
+      ├── chunk 1
+      ├── chunk 2
+      ├── chunk 3
+      └── ...
+      │
+      ▼
+END SESSION
+
+
+---
+
+25. OBSERVABILITY
+
+Mỗi session phải log:
+
+session_id
+timestamp
+audio_chunk_id
+
+ASR:
+first_partial_ms
+final_ms
+confidence
+revision_count
+
+COMMIT:
+decision
+commit_reason
+commit_latency
+
+TRANSLATION:
+request_time
+first_token
+final_time
+
+TTS:
+request_time
+first_audio
+final_audio
+
+TOTAL:
+end_to_end_latency
+
+
+---
+
+26. KPI QUAN TRỌNG NHẤT
+
+Không chỉ đo WER.
+
+Phải đo:
+
+ASR
+
+WER
+CER
+first partial latency
+revision rate
+
+Translation
+
+BLEU / COMET hoặc metric phù hợp
+semantic accuracy
+context consistency
+
+Realtime
+
+TTFT
+TTFA
+E2E latency
+
+Commit
+
+False Commit Rate
+Late Commit Rate
+Revision Rate
+
+
+---
+
+27. THÍ NGHIỆM QUAN TRỌNG NHẤT
+
+So sánh:
+
+System A
+
+Wait until sentence ends
+→ translate
+→ TTS
+
+System B
+
+Streaming ASR
+→ Commit Controller
+→ translation
+→ TTS
+
+Đo:
+
+latency
+quality
+user perceived naturalness
+
+Nếu B không tốt hơn A đủ lớn:
+
+> Dừng phát triển realtime architecture.
+
+
+
+Đây là một go/no-go criterion.
+
+
+---
+
+28. THÍ NGHIỆM VỀ "1 GIÂY"
+
+Đây là test trực tiếp từ giả thuyết của chúng ta.
+
+"I think we should go"
+
+ASR ổn định.
+
+Đo:
+
+0 ms
+100 ms
+200 ms
+...
+1000 ms
+
+Xác định:
+
+> Sau bao lâu hệ thống commit đạt tỷ lệ chính xác tối ưu?
+
+
+
+Không mặc định 1 giây là đúng.
+
+Có thể kết quả là:
+
+300ms
+500ms
+700ms
+1s
+1.5s
+
+Data quyết định threshold.
+
+
+---
+
+29. SO SÁNH VỚI TRANSYNC
+
+Không được coi Transync là ground truth.
+
+Chỉ sử dụng làm:
+
+Reference UX
+
+Cần đo độc lập:
+
+Cold-start latency
+Warm latency
+Partial update latency
+Commit behavior
+TTS latency
+Interruption behavior
+
+Đặc biệt kiểm tra:
+
+Streaming
+vs
+Predictive translation
+
+Không suy luận "prediction" chỉ từ việc UI cập nhật từng phần.
+
+
+---
+
+30. CÁC GIẢ THUYẾT PHẢI ĐƯỢC PHẢN BIỆN
+
+Hội đồng cần cố gắng bác bỏ:
+
+H1
+
+> ASR realtime có thể chạy đủ tốt trên Android.
+
+
+
+H2
+
+> Vietnamese streaming ASR có độ chính xác đủ dùng.
+
+
+
+H3
+
+> Commit Controller rule-based có thể đạt latency thấp mà không làm translation sai.
+
+
+
+H4
+
+> Translation cloud đủ nhanh để tạo perceived realtime.
+
+
+
+H5
+
+> Streaming TTS có thể bắt đầu nói đủ nhanh.
+
+
+
+H6
+
+> Persistent session giảm đáng kể cold/warm latency.
+
+
+
+H7
+
+> Người dùng cảm nhận hệ thống là "dịch tức thời".
+
+
+
+H8
+
+> LLM không bắt buộc cho kiến trúc này.
+
+
+
+
+---
+
+31. ĐIỂM PHẢN BIỆN ĐẶC BIỆT
+
+Hội đồng phải trả lời:
+
+> Tại sao cần LLM?
+
+
+
+Nếu translation model chuyên dụng đạt:
+
+quality ≥ LLM
+latency < LLM
+cost < LLM
+
+→ không dùng LLM.
+
+Ngược lại nếu LLM cải thiện:
+
+context
+ambiguity
+code-switching
+long-form conversation
+
+đủ lớn → dùng LLM.
+
+LLM là một implementation option, không phải architectural requirement.
+
+
+---
+
+32. PHIÊN BẢN MVP
+
+MVP chỉ cần:
+
+Android
+  ↓
+Local Vietnamese/English streaming ASR
+  ↓
+Rule-based Commit Controller
+  ↓
+Cloud Translation
+  ↓
+Cloud Streaming TTS
+
+Chưa cần:
+
+predictive generation;
+
+full offline;
+
+multi-speaker diarization;
+
+LLM;
+
+nhiều ngôn ngữ;
+
+avatar;
+
+UI phức tạp.
+
+
+
+---
+
+33. SUCCESS CRITERIA MVP
+
+MVP được coi là thành công nếu trong hội thoại Việt ↔ Anh bình thường:
+
+Continuous listening       ✓
+Automatic direction        ✓
+ASR partial                ✓
+No repeated mic pressing   ✓
+Commit automatically       ✓
+Translation streamed       ✓
+TTS streamed               ✓
+Interruption handled       ✓
+Perceived latency <1.5s    target
+
+
+---
+
+34. KẾT LUẬN KIẾN TRÚC
+
+Không xây "một AI phiên dịch".
+
+Xây một Realtime Speech Pipeline:
+
+┌──────────────────────────┐
+              │       ANDROID             │
+              │                          │
+MIC ────────► │ VAD                      │
+              │ ↓                        │
+              │ Streaming ASR            │
+              │ ↓                        │
+              │ Language Detection       │
+              │ ↓                        │
+              │ Commit Controller        │
+              └────────────┬─────────────┘
+                           │
+                           │ semantic chunks
+                           ▼
+                  ┌─────────────────┐
+                  │ Translation     │
+                  │ Model / LLM     │
+                  └────────┬────────┘
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │ Streaming TTS   │
+                  └────────┬────────┘
+                           │
+                           ▼
+                           🔊
+
+Luận điểm trung tâm của spec
+
+> Realtime translation không nhất thiết cần một LLM khổng lồ.
+
+
+
+Nó cần một hệ thống biết:
+
+nghe → nhận dạng → giữ hypothesis → xác định semantic boundary → commit → dịch → phát âm, tất cả chạy chồng lên nhau.
+
+Và Commit Controller là giả thuyết kỹ thuật quan trọng nhất cần được chứng minh bằng thực nghiệm.
+
+Nếu hội đồng bác được Commit Controller hoặc chứng minh latency/quality không đạt, ý tưởng phải thay đổi. Nếu nó vượt qua benchmark, lúc đó mới đáng đầu tư vào model translation, TTS và tối ưu Android.
