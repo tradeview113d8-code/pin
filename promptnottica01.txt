@@ -1,0 +1,251 @@
+{
+  "reasoning": {
+    "product": "Nottica là thương hiệu tròng kính chất lượng từ Ý, phân phối tại Việt Nam. Tính năng cốt lõi: lớp phủ Blue Control lọc ánh sáng xanh từ màn hình điện tử, kết hợp chống UV, chống trầy, một số dòng đổi màu hoặc đa tròng. Lợi ích thực tế: giảm mỏi mắt, khô mắt, giữ thị lực rõ nét khi dùng máy tính/điện thoại cả ngày. Lợi ích cảm xúc: cảm giác an tâm, bảo vệ đôi mắt khỏi 'cuộc tấn công vô hình' của công nghệ. Điểm khác biệt: phôi trong suốt không làm méo màu, công nghệ lọc có chọn lọc thay vì chỉ nhuộm vàng. Bằng chứng hình ảnh: ánh sáng xanh bị chặn trước khi xuyên vào mắt.",
+    "who": "Người trẻ 20-40 tuổi, dân văn phòng, freelancer, sinh viên, content creator – những người ngồi trước màn hình 8-12 giờ/ngày. Họ đang làm việc, học tập hoặc giải trí trên laptop/điện thoại. Quan tâm đến năng suất và sức khỏe lâu dài. Sợ mỏi mắt mãn tính, giảm thị lực, rối loạn giấc ngủ. Quyết định mua khi nhận ra mắt đang 'kêu cứu' hàng ngày mà không biết nguyên nhân thật sự.",
+    "pain": "Mỏi mắt, khô mắt, nhức đầu âm ỉ sau nhiều giờ nhìn màn hình – hội chứng thị giác màn hình (CVS) mà họ nghĩ chỉ là 'hết ngày mệt'.",
+    "why_it_hurts": "Ánh sáng xanh bước sóng ngắn từ LED màn hình liên tục kích thích võng mạc và ức chế melatonin mà mắt không tự bảo vệ được. Họ chưa giải quyết vì nghĩ 'chỉ cần nghỉ mắt' hoặc dùng kính thường, trong khi nguồn hại vẫn đang bắn thẳng vào mắt mỗi giây. Nỗi sợ ngầm: đôi mắt đang bị bào mòn âm thầm, ảnh hưởng công việc và tuổi già.",
+    "consequence": "Mỏi mắt tích tụ thành nhức đầu, giảm tập trung, khó ngủ, mắt đỏ, nhìn mờ tạm thời – có thể hình dung bằng hình ảnh ánh sáng xanh 'ăn mòn' dần lớp bảo vệ tự nhiên của mắt.",
+    "desire": "Muốn ngồi làm việc cả ngày mà mắt vẫn dễ chịu, nhìn rõ, không bị 'cướp' năng lượng bởi màn hình. Muốn cảm giác được bảo vệ mà không phải hy sinh thẩm mỹ hay màu sắc thật.",
+    "solution": "Tròng Nottica Blue Control lọc chọn lọc ánh sáng xanh có hại ngay tại bề mặt tròng → giảm kích thích võng mạc → mắt bớt mỏi, nhìn rõ hơn, ngủ ngon hơn → đạt trạng thái làm việc lâu dài mà không bị 'trả giá'.",
+    "invisible_truth": "Ánh sáng xanh từ màn hình đang 'bắn' liên tục vào võng mạc dưới dạng các hạt/sóng năng lượng ngắn, mắt thường không thấy được sự xâm nhập này cho đến khi triệu chứng xuất hiện.",
+    "ai_visual_opportunity": "AI có thể cho người xem nhìn thấy dòng chảy ánh sáng xanh dưới dạng các hạt/sóng năng lượng đang xâm nhập võng mạc, rồi bị lớp phủ Blue Control chặn lại như một bộ lọc sinh học, biến đổi từ hỗn loạn sang trật tự ngay trước mắt.",
+    "impossible_to_film": "Camera xuyên qua mắt người, phóng to đến mức vi mô nhìn thấy ánh sáng xanh tác động lên võng mạc, chuyển đổi liền mạch giữa thế giới thực và thế giới bên trong mắt, biến đổi vật chất ánh sáng bị lọc.",
+    "visual_ideas": [
+      {
+        "concept": "Ánh sáng xanh như 'mưa axit' vô hình đang ăn mòn võng mạc",
+        "visual_metaphor": "Hạt ánh sáng xanh rơi như mưa axit xuống bề mặt võng mạc, tạo vết xói mòn nhỏ",
+        "impossible_shot": "Camera bay từ màn hình laptop xuyên qua tròng kính thường vào trong mắt, phóng to đến võng mạc đang bị 'ăn mòn'",
+        "emotional_effect": "Sợ hãi nhận ra mối nguy đang xảy ra mỗi ngày",
+        "why_it_fits": "Trực tiếp liên kết pain mỏi mắt với cơ chế ánh sáng xanh",
+        "score": {
+          "originality": 8,
+          "product_relevance": 9,
+          "emotional_impact": 9,
+          "ai_visual_potential": 9,
+          "clarity": 8,
+          "viral_potential": 8
+        }
+      },
+      {
+        "concept": "Màn hình là 'cổng năng lượng' đang bắn tia vào mắt",
+        "visual_metaphor": "Màn hình phát ra hàng nghìn tia năng lượng xanh như laser mỏng, đâm thẳng vào mắt",
+        "impossible_shot": "Camera theo dõi từng tia từ pixel màn hình đến võng mạc, rồi bị tròng Nottica hấp thụ/chặn",
+        "emotional_effect": "Kinh ngạc trước quy mô 'cuộc tấn công'",
+        "why_it_fits": "Làm rõ nguồn gốc pain từ thiết bị điện tử",
+        "score": {
+          "originality": 7,
+          "product_relevance": 9,
+          "emotional_impact": 8,
+          "ai_visual_potential": 8,
+          "clarity": 7,
+          "viral_potential": 7
+        }
+      },
+      {
+        "concept": "Đôi mắt đang 'thở' trong môi trường độc hại",
+        "visual_metaphor": "Võng mạc như lá phổi bị khói xanh bao phủ, khó 'thở'",
+        "impossible_shot": "Camera macro vào mắt, võng mạc co lại dưới lớp sương xanh, rồi tròng Nottica thổi sạch",
+        "emotional_effect": "Cảm giác ngột ngạt rồi giải phóng",
+        "why_it_fits": "Liên kết cảm xúc mỏi mắt với hình ảnh sinh học",
+        "score": {
+          "originality": 7,
+          "product_relevance": 8,
+          "emotional_impact": 8,
+          "ai_visual_potential": 8,
+          "clarity": 7,
+          "viral_potential": 7
+        }
+      },
+      {
+        "concept": "Thời gian đang bị 'đốt' bởi ánh sáng xanh",
+        "visual_metaphor": "Đồng hồ cát bên trong mắt bị ánh sáng xanh đốt cháy nhanh",
+        "impossible_shot": "Camera xuyên mắt thấy cát thời gian bị đốt thành khói xanh, rồi Nottica làm chậm lại",
+        "emotional_effect": "Lo lắng về tương lai đôi mắt",
+        "why_it_fits": "Nhấn mạnh hậu quả dài hạn",
+        "score": {
+          "originality": 6,
+          "product_relevance": 7,
+          "emotional_impact": 7,
+          "ai_visual_potential": 7,
+          "clarity": 6,
+          "viral_potential": 6
+        }
+      }
+    ],
+    "selected_idea": "Ánh sáng xanh như 'mưa axit' vô hình đang ăn mòn võng mạc – ý tưởng mạnh nhất vì originality cao, liên kết trực tiếp pain với cơ chế sản phẩm, AI visual rõ ràng (camera xuyên mắt + micro scale), tạo cảm xúc 'ồ hóa ra thế' và viral khi người xem nhận ra nguy cơ hàng ngày.",
+    "hook": "Cận cảnh mắt người đang nhìn màn hình, rồi camera bất ngờ xuyên qua tròng kính thường, lao thẳng vào võng mạc đang bị hàng nghìn hạt ánh sáng xanh 'mưa' xuống như axit.",
+    "twist": "Từ hình ảnh 'mưa axit' đang ăn mòn → đột ngột xuất hiện lớp lọc Blue Control của Nottica như một tấm lưới sinh học hấp thụ toàn bộ hạt xanh, biến mưa thành ánh sáng trong suốt an toàn. Người xem hiểu lại: không phải mắt yếu, mà là thiếu lớp bảo vệ đúng.",
+    "visual_journey": "Bắt đầu từ thế giới thực (người ngồi trước màn hình) → camera xuyên tròng kính thường → phóng to vi mô võng mạc bị mưa axit xanh → escalation (vết xói mòn xuất hiện) → twist: tròng Nottica xuất hiện, lớp phủ Blue Control kích hoạt như lưới lọc → hạt xanh bị hấp thụ biến thành ánh sáng trắng → zoom out trở lại mắt rõ ràng, người làm việc thoải mái → product reveal thanh lịch → CTA.",
+    "story": "Một ngày làm việc bình thường đang âm thầm hủy hoại đôi mắt bằng 'mưa axit' ánh sáng xanh vô hình. Nottica Blue Control là lớp bảo vệ duy nhất có thể nhìn thấy và chặn đứng cuộc tấn công đó ngay trước võng mạc."
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "duration": "0-3s",
+      "purpose": "Hook – tạo phản ứng 'cái gì vậy?' bằng hình ảnh bất thường",
+      "visual": "Cận cảnh mắt người trẻ đang nhìn màn hình laptop ban đêm. Camera đột ngột lao thẳng vào mắt, xuyên qua tròng kính thường trong suốt.",
+      "image_prompt": "Extreme close-up of a young Vietnamese woman's eye reflecting a laptop screen glow, night indoor office setting, soft blue ambient light, photorealistic, cinematic shallow depth of field, camera starting to push into the pupil, no text, high detail iris and reflection of screen pixels",
+      "video_prompt": "Starting from the still image of the eye reflecting laptop screen, camera rapidly pushes forward into the pupil, seamlessly penetrating a normal clear spectacle lens, entering the interior of the eye with smooth continuous motion, cinematic style, slight lens flare from blue light, tension building",
+      "dialogue": "Bạn nghĩ mắt chỉ đang mệt thôi...",
+      "sound": "Ambience: soft laptop fan, distant city night. Subtle low-frequency pulse starting.",
+      "music": "Minimal dark ambient drone, low tension",
+      "expression_performance": "Eye slightly strained, natural blink, focused on screen",
+      "camera": "Extreme close-up push-in into pupil",
+      "transition": "Seamless penetration through lens into eye interior"
+    },
+    {
+      "shot": 2,
+      "duration": "3-6s",
+      "purpose": "Reveal invisible threat – phóng to thế giới vi mô",
+      "visual": "Bên trong mắt: võng mạc dưới ánh sáng dịu, đột nhiên hàng nghìn hạt ánh sáng xanh nhỏ như mưa axit bắt đầu rơi xuống bề mặt võng mạc.",
+      "image_prompt": "Microscopic view inside human eye, detailed retina surface with blood vessels, soft natural light, suddenly tiny glowing blue energy particles raining down like acid rain onto the retina, photorealistic scientific visualization mixed with cinematic lighting, no text",
+      "video_prompt": "From the previous penetration, camera continues deeper to reveal detailed retina, blue glowing particles begin falling from above like dense acid rain, impacting the retina surface creating tiny ripple effects, slow motion particles, growing density, photorealistic VFX",
+      "dialogue": "...nhưng thứ đang tấn công bạn là thứ mắt thường không thấy.",
+      "sound": "High-frequency particle rain sound, soft sizzling impacts",
+      "music": "Drone intensifies slightly, adding sparse high notes",
+      "expression_performance": "N/A (internal view)",
+      "camera": "Macro push deeper into retina",
+      "transition": "Continuous scale shift macro to micro"
+    },
+    {
+      "shot": 3,
+      "duration": "6-9s",
+      "purpose": "Escalation – hậu quả đang xảy ra",
+      "visual": "Hạt xanh va chạm võng mạc tạo những vết xói mòn nhỏ li ti, bề mặt võng mạc bắt đầu xỉn màu, rung nhẹ như bị kích thích.",
+      "image_prompt": "Close-up of retina surface under dense blue particle rain, tiny erosion spots appearing where particles hit, surface becoming duller, subtle vibration, photorealistic micro-VFX, cinematic lighting, no text",
+      "video_prompt": "Blue particles continue raining and impacting, creating expanding tiny erosion marks on retina, surface texture changes from healthy pink to slightly stressed, subtle pulsing vibration, particles accumulate, tension rising",
+      "dialogue": "Mỗi giờ trước màn hình, võng mạc đang bị bào mòn từng chút một.",
+      "sound": "Increasing sizzle and soft cracking impacts",
+      "music": "Tension rises, dissonant undertone",
+      "expression_performance": "N/A",
+      "camera": "Tight macro tracking impacts",
+      "transition": "Hold on erosion, slight camera shake"
+    },
+    {
+      "shot": 4,
+      "duration": "9-12s",
+      "purpose": "Peak pain – cảm nhận hậu quả",
+      "visual": "Zoom out nhẹ thấy toàn bộ võng mạc đang bị lớp sương xanh bao phủ, một vài điểm đỏ kích thích xuất hiện.",
+      "image_prompt": "Wider microscopic view of retina covered by a thin haze of blue particles, small irritated red spots appearing, stressed tissue look, photorealistic, cinematic, no text",
+      "video_prompt": "Camera slowly pulls back slightly to show larger area of retina under blue haze, red irritation spots bloom, particles denser, tissue appears fatigued, emotional peak of discomfort",
+      "dialogue": "Mỏi mắt. Nhức đầu. Khó ngủ. Không phải bạn yếu.",
+      "sound": "Low throbbing pulse mixed with particle rain",
+      "music": "Peak tension, short silence gap approaching",
+      "expression_performance": "N/A",
+      "camera": "Slow pull-back macro",
+      "transition": "Sudden visual quiet before twist"
+    },
+    {
+      "shot": 5,
+      "duration": "12-16s",
+      "purpose": "Twist – reveal giải pháp",
+      "visual": "Đột ngột một lớp lưới lọc siêu mỏng trong suốt (Blue Control) xuất hiện trước võng mạc. Hạt xanh va vào lưới bị hấp thụ, biến thành ánh sáng trắng dịu.",
+      "image_prompt": "Same retina view, a ultra-thin transparent filter grid materializes in front of it, blue particles hitting the grid and transforming into soft white light particles that pass through harmlessly, photorealistic VFX, clean scientific aesthetic, no text",
+      "video_prompt": "From the stressed retina, a elegant thin transparent lattice filter suddenly materializes, blue rain particles collide with it and dissolve into soft white glowing particles that drift through safely, density of blue drops dramatically, retina surface begins recovering, magical yet scientific transformation",
+      "dialogue": "Mà vì bạn chưa có lớp bảo vệ đúng.",
+      "sound": "Sudden clean absorption sound, rain turns into soft chimes",
+      "music": "Tension resolves into clear, hopeful tone",
+      "expression_performance": "N/A",
+      "camera": "Hold macro, slight push toward filter",
+      "transition": "Seamless materialization of filter"
+    },
+    {
+      "shot": 6,
+      "duration": "16-20s",
+      "purpose": "Proof – cơ chế hoạt động",
+      "visual": "Camera theo dõi một hạt xanh bị lưới Blue Control hấp thụ hoàn toàn, võng mạc trở lại hồng hào, ánh sáng trong suốt chiếu xuống.",
+      "image_prompt": "Extreme close-up of a single blue particle hitting the transparent Blue Control lattice and dissolving into white light, healthy pink retina below, clean soft lighting, photorealistic micro-VFX, no text",
+      "video_prompt": "Camera tracks one blue particle approaching the filter, impact and absorption into pure white soft light, retina regenerates healthy color, remaining particles cleared, peaceful micro-environment",
+      "dialogue": "Nottica Blue Control. Lọc ánh sáng xanh ngay tại tròng.",
+      "sound": "Soft absorption whoosh, calm ambient",
+      "music": "Gentle positive melody begins",
+      "expression_performance": "N/A",
+      "camera": "Tracking extreme macro",
+      "transition": "Zoom out beginning"
+    },
+    {
+      "shot": 7,
+      "duration": "20-24s",
+      "purpose": "Return to real world – desired state",
+      "visual": "Camera rút ra từ mắt, xuyên qua tròng Nottica trong suốt, trở lại khuôn mặt người phụ nữ trẻ đang làm việc, mắt thư thái, mỉm cười nhẹ, môi trường sáng rõ.",
+      "image_prompt": "Camera emerging from a clear modern spectacle lens on a young Vietnamese woman's face, soft natural office light, relaxed confident expression, slight smile, photorealistic cinematic portrait, no text",
+      "video_prompt": "Smooth continuous zoom-out from micro retina through the clear Nottica lens, emerging to the woman's face, she blinks comfortably, slight relieved smile, environment brightens, peaceful atmosphere",
+      "dialogue": "Mắt dễ chịu. Nhìn rõ. Làm việc lâu mà không bị 'cướp' năng lượng.",
+      "sound": "Soft ambient office, gentle breathing",
+      "music": "Warm, confident melodic line",
+      "expression_performance": "Relaxed eyes, soft genuine smile, confident posture",
+      "camera": "Continuous pull-out from micro to portrait",
+      "transition": "Seamless scale return to real world"
+    },
+    {
+      "shot": 8,
+      "duration": "24-27s",
+      "purpose": "Product reveal – payoff",
+      "visual": "Cận cảnh tròng Nottica trong suốt được lắp vào gọng kính hiện đại, phản chiếu nhẹ ánh sáng xanh bị lọc, logo nhỏ tinh tế xuất hiện.",
+      "image_prompt": "Close-up of a pair of modern clear spectacle lenses being fitted into a sleek thin metal frame, subtle blue light reflection being filtered, clean white background, premium product photography, soft studio lighting, minimal Nottica logo subtle, no other text",
+      "video_prompt": "Elegant slow rotation of the clear Nottica lenses in the frame, subtle visual of blue light particles being filtered on the surface, clean premium product shot, soft light flares",
+      "dialogue": "Tròng kính Nottica. Bảo vệ từ bên trong.",
+      "sound": "Soft premium product click, clean ambient",
+      "music": "Confident resolution melody",
+      "expression_performance": "N/A (product)",
+      "camera": "Slow elegant product rotation",
+      "transition": "Cut to product with soft light"
+    },
+    {
+      "shot": 9,
+      "duration": "27-30s",
+      "purpose": "CTA – brand resolution",
+      "visual": "Người phụ nữ đeo kính Nottica bước ra ngoài ánh sáng tự nhiên, nhìn xa, tự tin. Text CTA nhẹ: 'Tìm cửa hàng Nottica gần bạn' + website.",
+      "image_prompt": "Young Vietnamese woman wearing modern clear glasses walking into soft natural daylight, confident relaxed expression looking into distance, urban background blurred, cinematic warm light, photorealistic, subtle text space at bottom for CTA, no logo on image",
+      "video_prompt": "Woman with Nottica glasses walks forward into bright natural light, camera tracks her face in profile then slight front, confident stride, warm daylight, soft smile, gentle fade to end card with website",
+      "dialogue": "Đôi mắt xứng đáng được bảo vệ đúng cách. notticavn.com",
+      "sound": "Soft outdoor ambience, gentle wind",
+      "music": "Warm resolved melody fades gently",
+      "expression_performance": "Confident, calm, hopeful smile",
+      "camera": "Tracking medium shot to close-up face",
+      "transition": "Fade to end with soft light"
+    }
+  ],
+  "final_script": {
+    "duration": "30s",
+    "voiceover": "Bạn nghĩ mắt chỉ đang mệt thôi... nhưng thứ đang tấn công bạn là thứ mắt thường không thấy. Mỗi giờ trước màn hình, võng mạc đang bị bào mòn từng chút một. Mỏi mắt. Nhức đầu. Khó ngủ. Không phải bạn yếu. Mà vì bạn chưa có lớp bảo vệ đúng. Nottica Blue Control. Lọc ánh sáng xanh ngay tại tròng. Mắt dễ chịu. Nhìn rõ. Làm việc lâu mà không bị 'cướp' năng lượng. Tròng kính Nottica. Bảo vệ từ bên trong. Đôi mắt xứng đáng được bảo vệ đúng cách. notticavn.com",
+    "shots": [
+      {
+        "time": "0-3s",
+        "dialogue": "Bạn nghĩ mắt chỉ đang mệt thôi..."
+      },
+      {
+        "time": "3-6s",
+        "dialogue": "...nhưng thứ đang tấn công bạn là thứ mắt thường không thấy."
+      },
+      {
+        "time": "6-9s",
+        "dialogue": "Mỗi giờ trước màn hình, võng mạc đang bị bào mòn từng chút một."
+      },
+      {
+        "time": "9-12s",
+        "dialogue": "Mỏi mắt. Nhức đầu. Khó ngủ. Không phải bạn yếu."
+      },
+      {
+        "time": "12-16s",
+        "dialogue": "Mà vì bạn chưa có lớp bảo vệ đúng."
+      },
+      {
+        "time": "16-20s",
+        "dialogue": "Nottica Blue Control. Lọc ánh sáng xanh ngay tại tròng."
+      },
+      {
+        "time": "20-24s",
+        "dialogue": "Mắt dễ chịu. Nhìn rõ. Làm việc lâu mà không bị 'cướp' năng lượng."
+      },
+      {
+        "time": "24-27s",
+        "dialogue": "Tròng kính Nottica. Bảo vệ từ bên trong."
+      },
+      {
+        "time": "27-30s",
+        "dialogue": "Đôi mắt xứng đáng được bảo vệ đúng cách. notticavn.com"
+      }
+    ]
+  }
+}
